@@ -4,9 +4,12 @@ const speakerSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: true,
+      required: [true, "Speaker name is required"],
     },
-    role: String,
+    role: {
+      type: String,
+      required: [true, "Speaker role is required"],
+    },
     imageUrl: String,
     desc: String,
     career: String,
@@ -15,4 +18,4 @@ const speakerSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-export default Speaker = mongoose.model("Speaker", speakerSchema);
+export const Speaker = mongoose.model("Speaker", speakerSchema);
