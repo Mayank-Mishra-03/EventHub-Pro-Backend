@@ -11,7 +11,7 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    phoneNumber: {
+    phone: {
       type: String,
       minLength: [10, "Phone number should be atleast 10 digits"],
       maxLength: [10, "Phone number should not exceed 10 digits"],
@@ -42,8 +42,8 @@ const userSchema = new mongoose.Schema(
         "search-engine",
         "other",
       ],
+      default: "other",
     },
-    acceptedTerms: Boolean,
     selectedTier: {
       type: String,
       enum: ["standard", "premium", "VIP"],
