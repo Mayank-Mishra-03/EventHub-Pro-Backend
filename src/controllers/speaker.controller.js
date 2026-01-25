@@ -61,9 +61,9 @@ const speakerInfo = [
 ];
 
 const addDummyDataOfSpeakers = asyncHandler(async (_, res) => {
-  const creationResponse = await Speaker.insertMany(speakerInfo);
+  const insertionResponse = await Speaker.insertMany(speakerInfo);
 
-  if (!creationResponse) {
+  if (!insertionResponse) {
     throw new ApiError(500, "Failed creation of dummy speaker data");
   }
 
