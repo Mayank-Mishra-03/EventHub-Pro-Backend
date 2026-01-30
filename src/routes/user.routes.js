@@ -7,7 +7,11 @@ import {
   addDummyDataOfReviews,
   getAllReviews,
 } from "../controllers/review.controller.js";
-import { createUser } from "../controllers/user.controller.js";
+import {
+  createOrder,
+  createUser,
+  verifyOrder,
+} from "../controllers/user.controller.js";
 
 const router = Router();
 
@@ -21,5 +25,9 @@ router.route("/addDummyDataReviews").post(addDummyDataOfReviews);
 
 //user endpoints
 router.route("/addUser").post(createUser);
+
+//payment endpoints
+router.route("/payments/createOrder").post(createOrder);
+router.route("/payments/verifyOrder").post(verifyOrder);
 
 export default router;
